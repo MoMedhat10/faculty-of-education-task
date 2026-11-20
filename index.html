@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة النتائج</title>
+
+    <!-- Bootstrap (RTL version) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <!-- Arabic font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="app-header text-center text-white py-4 mb-4">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-1">نظام إدارة النتائج</h1>
+            <p class="mb-0 opacity-75">أضف الطلاب ثم فعّل لجنة الرأفة لمعالجة المتعثرين</p>
+        </div>
+    </header>
+
+    <main class="container pb-5">
+        <div class="row g-4">
+
+            <!-- ========== Form ========== -->
+            <div class="col-lg-5">
+                <div class="card app-card h-100">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-3">بيانات الطالب</h2>
+
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">اسم الطالب</label>
+                            <input type="text" id="studentName" class="form-control" placeholder="مثال: أحمد محمد">
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-4">
+                                <label for="grade1" class="form-label">الرياضيات</label>
+                                <input type="number" id="grade1" class="form-control" min="0" max="100" placeholder="0 - 100">
+                            </div>
+                            <div class="col-4">
+                                <label for="grade2" class="form-label">العلوم</label>
+                                <input type="number" id="grade2" class="form-control" min="0" max="100" placeholder="0 - 100">
+                            </div>
+                            <div class="col-4">
+                                <label for="grade3" class="form-label">اللغة العربية</label>
+                                <input type="number" id="grade3" class="form-control" min="0" max="100" placeholder="0 - 100">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="attendance" class="form-label">نسبة الحضور (%)</label>
+                            <input type="number" id="attendance" class="form-control" min="0" max="100" placeholder="0 - 100">
+                        </div>
+
+                        <!-- Error messages box (empty at start) -->
+                        <div id="errorBox" class="error-box mb-3" role="alert" aria-live="polite"></div>
+
+                        <div class="d-grid gap-2">
+                            <button type="button" id="addStudentBtn" class="btn btn-primary">إضافة طالب</button>
+                            <button type="button" id="leniencyBtn" class="btn btn-warning">تفعيل لجنة الرأفة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== Results ========== -->
+            <div class="col-lg-7">
+                <div class="card app-card mb-4">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-3">
+                            قائمة الطلاب
+                            <span id="studentsCount" class="badge bg-secondary ms-1">0</span>
+                        </h2>
+                        <!-- Students list box -->
+                        <div id="studentsBox">
+                            <p class="text-muted mb-0">لم يتم إضافة أي طالب بعد.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card app-card">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-3">التقرير النهائي للجنة الرأفة</h2>
+                        <!-- Final report box -->
+                        <div id="reportBox">
+                            <p class="text-muted mb-0">اضغط على "تفعيل لجنة الرأفة" لعرض التقرير.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
